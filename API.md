@@ -363,6 +363,10 @@ Los limites de temporada se calculan en UTC para no desplazar fechas al cambiar 
 Excel Hielo lee `competition.name` y, para la pista, `competition.track.name`,
 `track.name` o `trackName` (por ese orden); la ubicacion opcional se lee de
 `competition.track.location` o `track.location`.
+Si `distance` esta vacia en Excel Hielo (por ejemplo en Mass Start), conserva
+la fila con `requiredInputs: ['distance']`: debe indicarse la distancia en la
+revision o dejarse la fila omitida. No se infiere a partir de los parciales.
+Una distancia presente pero invalida sigue rechazando el fichero.
 Los formatos actuales de ruedas sin pista pediran seleccionarla, sin inventarla.
 
 ### Formatos de Inline TimeTrack

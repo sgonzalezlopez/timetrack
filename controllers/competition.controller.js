@@ -71,6 +71,13 @@ exports.find = async (req, res, next) => {
                 if (req.body[key] == '') delete req.body[key]                
             }
         }
+        for (const field of ['name']) {
+            if (typeof req.body[field] !== 'string') continue
+            const text = req.body[field].trim()
+            if (text) req.body[field] = new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+            else delete req.body[field]
+        }
+
         await Model.find(req.body)
         .populate('track')
         .then(items => {

@@ -78,14 +78,37 @@ test('track competition lookup rejection reaches Express', async () => {
   await forwards(load('track', { competition: database(rejectedQuery(failure)) }).getRegistries, request(), failure)
 })
 
-test('skater invalid search regex reaches Express synchronously', async () => {
-  const errors = []
-  const req = request()
-  req.body.name = '['
-  await load('skater').find(req, noResponse, error => errors.push(error))
-  assert.equal(errors.length, 1)
-  assert.equal(errors[0].name, 'SyntaxError')
-})
+for (const [entity, field, fullName, partial] of [
+  ['competition', 'name', 'Campeonato Nacional de Invierno', 'nacional'],
+  ['skater', 'name', 'Mar?a Isabel', 'ISABEL'],
+  ['skater', 'lastname', 'Garc?a L?pez', 'L?PEZ']
+]) test(entity + ' searches ' + field + ' by literal partial text, ignoring case and surrounding whitespace', async () => {
+  const rows = [
+    { _id: 'match', [field]: fullName, marker: 'keep' },
+    { _id: 'literal', [field]: 'Nombre (A+B) [1].*', marker: 'keep' },
+    { _id: 'other', [field]: fullName, marker: 'exclude' }
+  ];
+  let lastFilter;
+  const model = { find(filter) {
+    lastFilter = filter;
+    const result = rows.filter(row => Object.entries(filter).every(([key, value]) =>
+      typeof value.test === 'function' ? value.test(row[key]) : row[key] === value));
+    const query = { populate() { return query }, then: (resolve, reject) => Promise.resolve(result).then(resolve, reject) };
+    return query;
+  } };
+  const controller = load(entity, { model });
+  for (const [text, expected] of [
+    [partial, ['match']], ['  ' + partial + '  ', ['match']], [fullName, ['match']],
+    ['(A+B) [1].*', ['literal']], ['[', ['literal']], ['.*', ['literal']],
+    ['missing name', []], ['', ['match', 'literal']], ['   ', ['match', 'literal']]
+  ]) {
+    let result;
+    await controller.find({ body: { [field]: text, marker: 'keep' }, user: {} }, { send: value => { result = value } }, assert.fail);
+    assert.deepEqual(result.map(row => row._id), expected, text);
+    assert.equal(lastFilter.marker, 'keep');
+    if (!text.trim()) assert.equal(Object.hasOwn(lastFilter, field), false);
+  }
+});
 
 for (const name of ['club', 'skater', 'trainingsession']) {
   test('empty get responds once: ' + name, async () => {

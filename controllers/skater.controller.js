@@ -134,8 +134,12 @@ exports.find = async (req, res, next) => {
             }
         }
 
-        if (req.body.hasOwnProperty('name')) req.body.name = new RegExp(req.body.name, 'iu')
-        if (req.body.hasOwnProperty('lastname')) req.body.lastname = new RegExp(req.body.lastname, 'iu')
+        for (const field of ['name', 'lastname']) {
+            if (typeof req.body[field] !== 'string') continue
+            const text = req.body[field].trim()
+            if (text) req.body[field] = new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+            else delete req.body[field]
+        }
 
         await Model.find(filter.getFilter('Skater', req.body, req.user))
         .populate('currentclub')

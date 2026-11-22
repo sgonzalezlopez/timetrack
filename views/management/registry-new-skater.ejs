@@ -1,0 +1,49 @@
+<div class="modal fade" id="RegistryNewSkaterModal" tabindex="-1" aria-labelledby="RegistryNewSkaterModalLabel" aria-hidden="true" data-save-error="<%= __('SAVE_ERROR') %>" data-countries-error="<%= __('REGISTRY_NEW_SKATER_COUNTRIES_ERROR') %>">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="RegistryNewSkaterForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="RegistryNewSkaterModalLabel"><%= __('NEW_management/skater') %></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= __('CLOSE') %>"></button>
+        </div>
+        <div class="modal-body">
+          <div id="RegistryNewSkater_error" class="alert alert-danger" role="alert" hidden></div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_name" class="form-label"><%= __('MODEL_Skater_name') %></label>
+            <input id="RegistryNewSkater_name" name="name" type="text" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_lastname" class="form-label"><%= __('MODEL_Skater_lastname') %></label>
+            <input id="RegistryNewSkater_lastname" name="lastname" type="text" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_currentclub" class="form-label"><%= __('MODEL_Skater_currentclub') %></label>
+            <select id="RegistryNewSkater_currentclub" name="currentclub" class="select2 form-select" style="width:100%" data-collection="Club" data-show="name" data-value="" data-hide-detail-link="true"></select>
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_currentcategory" class="form-label"><%= __('MODEL_Skater_currentcategory') %></label>
+            <select id="RegistryNewSkater_currentcategory" name="currentcategory" class="select2 form-select" style="width:100%" data-value-list="categories" data-value=""></select>
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_gender" class="form-label"><%= __('MODEL_Skater_gender') %></label>
+            <select id="RegistryNewSkater_gender" name="gender" class="select2 form-select" style="width:100%" data-value-list="gender" data-value=""></select>
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_country" class="form-label"><%= __('MODEL_Skater_country') %></label>
+            <select id="RegistryNewSkater_country" name="country" class="select2 form-select" style="width:100%"><option value=""></option></select>
+          </div>
+          <div class="mb-3">
+            <label for="RegistryNewSkater_birthDate" class="form-label"><%= __('MODEL_Skater_birthDate') %></label>
+            <input id="RegistryNewSkater_birthDate" name="birthDate" type="date" class="form-control" />
+          </div>
+          <input name="active" type="hidden" value="true" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><%= __('CLOSE') %></button>
+          <button id="RegistryNewSkater_save" type="submit" class="btn btn-primary"><%= __('SAVE') %></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="/js/registry-new-skater.js"></script>

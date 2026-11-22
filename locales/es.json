@@ -388,5 +388,6 @@
   "RECORDS_EXCEL_COLUMNS": "No se reconocen las columnas de la clasificación o hay columnas repetidas.",
   "RECORDS_EXCEL_DATE": "No se encuentra la celda Fecha de actualización de Índice.",
   "RECORDS_EXCEL_LAYOUT": "La clasificación tiene celdas combinadas en la zona de datos. No se modifica para evitar perder información.",
-  "RECORDS_EXCEL_DATA": "Hay registros incompletos o tiempos no válidos. Revisa los resultados antes de actualizar el Excel."
+  "RECORDS_EXCEL_DATA": "Hay registros incompletos o tiempos no válidos. Revisa los resultados antes de actualizar el Excel.",
+  "REGISTRY_NEW_SKATER_COUNTRIES_ERROR": "No se ha podido cargar la lista de países. Cierra y vuelve a abrir el formulario para intentarlo de nuevo."
 }

@@ -290,7 +290,7 @@
   "NEW_management/coach": "NEW_management/coach",
   "NEW_management/competition": "NEW_management/competition",
   "NEW_management/registry": "NEW_management/registry",
-  "NEW_management/skater": "NEW_management/skater",
+  "NEW_management/skater": "New skater",
   "NEW_management/track": "NEW_management/track",
   "NEW_management/trainingsession": "NEW_management/trainingsession",
   "NEW_private/skater": "NEW_private/skater",
@@ -550,5 +550,6 @@
     "RECORDS_EXCEL_COLUMNS": "Classification columns are not recognized or are duplicated.",
     "RECORDS_EXCEL_DATE": "The index update-date cell was not found.",
     "RECORDS_EXCEL_LAYOUT": "The result area contains merged cells. The workbook was not modified to prevent data loss.",
-    "RECORDS_EXCEL_DATA": "Some results are incomplete or have invalid times. Review them before updating Excel."
+    "RECORDS_EXCEL_DATA": "Some results are incomplete or have invalid times. Review them before updating Excel.",
+    "REGISTRY_NEW_SKATER_COUNTRIES_ERROR": "Could not load the country list. Close and reopen this form to try again."
 }

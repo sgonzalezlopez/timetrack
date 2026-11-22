@@ -449,7 +449,7 @@
 		else value = moment.utc(registry.times[lap]).format('HH:mm:ss.SSS')
 		$('.time-container').append(`
 								<div class="form-group row">
-									<label for="lap${lap}" class="col-sm-3 text-end control-label col-form-label">LAP [${lap}]</label>
+									<label for="lap${lap}" class="col-sm-3 text-end control-label col-form-label">LAP [${lap + 1}]</label>
 									<div class="col-sm-9 flex">
 										<input type="text" class="form-control registry-time-inputmask" id="lap${lap}" name="lap${lap}" <%=locals.permissions.includes('U') ? "" : "readOnly" %> placeholder="" value='${value}' />
 										<div class="input-group-append">

@@ -35,7 +35,7 @@ function registryDetailFormatter(index, row) {
          html += `
            <div class="row">
              <div class="col-1">
-               <div class="lap-label">LAP[${lapIndex}]</div>
+               <div class="lap-label">LAP [${lapIndex + 1}]</div>
              </div>
              <div class="col-11">
                <div class="lap-time">
@@ -75,7 +75,7 @@ function registryInputFormatter(index, row) {
       row.times.forEach((element, i) => {
          html += `
          <div class="form-group row">
-         <label for="lap-${index}-${i}" class="col-sm-3 text-end control-label col-form-label">LAP [${i}]</label>
+         <label for="lap-${index}-${i}" class="col-sm-3 text-end control-label col-form-label">LAP [${i + 1}]</label>
          <div class="col-sm-3">
          <input type="text" data-id="${index}" class="form-control registry-time-inputmask" id="lap-${index}-${i}" name="lap-${index}-${i}" placeholder="" value='${moment.utc(row.times[i]).format('HH:mm:ss.SSS')}}' />
          </div>
@@ -108,7 +108,7 @@ function addInput(index) {
 
 
    html = `<div class="form-group row">
-   <label for="lap-${index}-${inputs.length}" class="col-sm-3 text-end control-label col-form-label">LAP [${inputs.length}]</label>
+   <label for="lap-${index}-${inputs.length}" class="col-sm-3 text-end control-label col-form-label">LAP [${inputs.length + 1}]</label>
    <div class="col-sm-3">
    <input type="text" data-id="${index}" class="form-control registry-time-inputmask" id="lap-${index}-${inputs.length}" name="lap-${index}-${inputs.length}" placeholder="" value='' />
    </div>

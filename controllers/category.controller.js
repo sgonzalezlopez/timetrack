@@ -120,7 +120,7 @@ async function readCategoryAges(buffer) {
     return ranges
 }
 
-exports.updateFromFile = async (req, res) => {
+exports.updateFromFile = async (req, res, next) => {
     try {
         const file = req.files && req.files.file
         if (!file) return res.status(400).send({ message: res.__('CATEGORY_UPDATE_FILE_REQUIRED') })
@@ -167,8 +167,7 @@ exports.updateFromFile = async (req, res) => {
         const missing = Object.keys(ranges).filter(name => !categories.some(c => (c.name || '').trim() === name))
         res.send({ updated, notInFile, missing, seasonStart, seasonEnd })
     } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: err.message })
+        next(err)
     }
 }
 

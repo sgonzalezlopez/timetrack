@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 
-function load(name, { model = {}, geocoder = {}, registry = {}, category = {}, skater = {}, competition = {}, fetch } = {}) {
+function load(name, { model = {}, geocoder = {}, registry = {}, category = {}, skater = {}, competition = {}, exceljs = {}, fetch } = {}) {
   const exports = {}
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../controllers', name + '.controller.js'), 'utf8'), {
     exports, console: { error() {} }, fetch,
@@ -17,7 +17,8 @@ function load(name, { model = {}, geocoder = {}, registry = {}, category = {}, s
       if (id === '../models/registry.model') return registry
       if (id === '../middlewares/data.filter') return { getFilter: (_entity, filter) => filter }
       if (id === '../utils/geocoder') return geocoder
-      if (id === 'exceljs' || id === 'mongoose') return {}
+      if (id === 'exceljs') return exceljs
+      if (id === 'mongoose') return {}
       throw new Error('Unexpected dependency: ' + id)
     }
   })
@@ -203,3 +204,25 @@ for (const method of ['getInputs', 'getSkaterInputs']) {
     await forwards(load('trainingsession', { model: database(query), registry: database(rejectedQuery(failure)), skater: { async findById() { return { id: 'skater' } } } })[method], request(), failure)
   })
 }
+
+test('skater category update forwards database errors to Express', async () => {
+  const failure = new Error('category lookup unavailable')
+  const controller = load('skater', { category: { find: () => Promise.reject(failure) } })
+  await forwards(controller.updateCategories, request(), failure)
+})
+
+test('category file update forwards database errors to Express', async () => {
+  const failure = new Error('category lookup unavailable')
+  const sheet = { eachRow(callback) {
+    callback({ getCell(column) { return { value: column === 1 ? 12 : column === 2 ? 'A' : '' } } }, 2)
+  } }
+  const exceljs = { Workbook: class {
+    xlsx = { load: async () => {} }
+    getWorksheet() { return sheet }
+  } }
+  const controller = load('category', { model: { find: () => Promise.reject(failure) }, exceljs })
+  await forwards(controller.updateFromFile, {
+    files: { file: { data: Buffer.from('file') } },
+    body: { startDay: 1, startMonth: 7, endDay: 30, endMonth: 6 }
+  }, failure)
+})

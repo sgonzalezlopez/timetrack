@@ -76,7 +76,7 @@ function categoryGender(name) {
     return null
 }
 
-exports.updateCategories = async (req, res) => {
+exports.updateCategories = async (req, res, next) => {
     try {
         const categories = (await Category.find()).filter(c => c.name && c.from && c.to)
         const skaters = await Model.find()
@@ -109,8 +109,7 @@ exports.updateCategories = async (req, res) => {
 
         res.send({ updated, notUpdated })
     } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: err.message })
+        next(err)
     }
 }
 

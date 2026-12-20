@@ -240,11 +240,11 @@ class StatCharts {
    }
 
    refreshRaceOptions() {
-      const options = [`<option value='' selected></option>`]
+      const options = [new Option('', '')]
       this.races.forEach(race => {
-         options.push(`<option value='${race}'>${race}</option>`)
+         options.push(new Option(race, race))
       })
-      $('#race').html(options.join(''))
+      $('#race').empty().append(options)
       $('#race').trigger('change.select2')
    }
 

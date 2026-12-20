@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@tidyjs/tidy": "^2.6.1",
-    "chart.js": "^4.5.1",
+    "chart.js": "^4.6.3",
     "exceljs": "^4.4.0",
     "i18n-iso-countries": "^7.14.0",
     "jszip": "^3.10.1",
@@ -23,12 +23,12 @@
     "express": "^4.22.3",
     "moment": "^2.31.0",
     "mongodb-memory-server": "^10.4.3",
-    "mongoose": "^9.11.4"
+    "mongoose": "^9.13.6"
   },
   "engines": {
     "node": ">=20.19.0"
   },
   "peerDependencies": {
-    "mongoose": "^9.11.4"
+    "mongoose": "^9.13.6"
   }
 }

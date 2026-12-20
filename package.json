@@ -30,5 +30,10 @@
   },
   "peerDependencies": {
     "mongoose": "^9.13.6"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5"
+    }
   }
 }

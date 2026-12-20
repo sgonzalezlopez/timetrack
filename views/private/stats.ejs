@@ -143,7 +143,12 @@
 <script src="/js/stats-charts.js"></script>
 <script>
 	var charts = new StatCharts()
+	var summaryRequestVersion = 0
 	$("#skater").on("change", function() {
+		const requestVersion = ++summaryRequestVersion
+		charts.currentSkater = null
+		charts.raceRequestVersion++
+		charts.clearRaceView()
 		$.ajax({
 			type: 'POST',
 			url: '/api/registry/stats/summary',
@@ -152,9 +157,11 @@
 			},
 			dataType: 'json',
 			success: function(response) {
+				if (requestVersion !== summaryRequestVersion) return
 				charts.refreshData(response, $('#skater').val())
 			},
 			error: function(error) {
+				if (requestVersion !== summaryRequestVersion) return
 				console.error(error)
 				charts.refreshData({
 					totalRecords: 0,

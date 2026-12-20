@@ -8,7 +8,7 @@ class StatCharts {
    races = [];
    currentSkater = null;
    raceCache = new Map();
-   activeRaceRequest = null;
+   raceRequestVersion = 0;
 
    constructor() {
    }
@@ -23,7 +23,7 @@ class StatCharts {
       this.races = input.races || []
       this.totalRecords = input.totalRecords || 0
       this.raceCache = new Map()
-      this.activeRaceRequest = null
+      this.raceRequestVersion++
 
       this.refreshHeader()
       this.refreshYear()
@@ -37,6 +37,7 @@ class StatCharts {
 
    updateRace() {
       const race = $('#race').val()
+      const requestVersion = ++this.raceRequestVersion
       if (!race || !this.currentSkater) {
          this.clearRaceView()
          return
@@ -48,18 +49,18 @@ class StatCharts {
          return
       }
 
-      this.activeRaceRequest = `${this.currentSkater}:${race}`
       $.ajax({
          type: 'POST',
          url: '/api/registry/stats/race',
          data: { skater: this.currentSkater, race },
          dataType: 'json',
          success: data => {
-            if (this.activeRaceRequest !== `${this.currentSkater}:${race}`) return
+            if (requestVersion !== this.raceRequestVersion) return
             this.raceCache.set(race, data)
             this.renderRace(data)
          },
          error: error => {
+            if (requestVersion !== this.raceRequestVersion) return
             console.error(error)
             this.clearRaceView()
          }
@@ -174,7 +175,7 @@ class StatCharts {
       if (!value || value.length === 0) return
 
       var evol = [...value].sort((a, b) => { return new Date(a.date) - new Date(b.date) })
-      var d = evol.map(r => [new Date(moment.utc(r.date).format('L')), r.totalTime])
+      var d = evol.map(r => [new Date(r.date), r.totalTime])
 
       new Chart(document.getElementById('race-evolution'), {
          type: 'line',

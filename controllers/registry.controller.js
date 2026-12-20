@@ -169,7 +169,7 @@ exports.findRecords = async (req, res, next) => {
     catch (err) { next(err) }
 }
 
-exports.getStatsSummary = async (req, res) => {
+exports.getStatsSummary = async (req, res, next) => {
     try {
         sanitizeBody(req.body)
 
@@ -196,12 +196,11 @@ exports.getStatsSummary = async (req, res) => {
             bestByRace: summary.bestByRace
         })
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 
-exports.getStatsRace = async (req, res) => {
+exports.getStatsRace = async (req, res, next) => {
     try {
         sanitizeBody(req.body)
 
@@ -219,12 +218,11 @@ exports.getStatsRace = async (req, res) => {
         const items = normalizeStatsRegistries(filterStatsRegistries(registries))
         res.send(items)
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 
-exports.getRaceSummaryOptions = async (req, res) => {
+exports.getRaceSummaryOptions = async (req, res, next) => {
     try {
         const match = getRaceSummaryMatch({}, req.user)
         const [races, distances] = await Promise.all([
@@ -237,12 +235,11 @@ exports.getRaceSummaryOptions = async (req, res) => {
             distances: distances.filter(value => value != null).sort((a, b) => a - b)
         })
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 
-exports.findRaceSummaries = async (req, res) => {
+exports.findRaceSummaries = async (req, res, next) => {
     try {
         const match = getRaceSummaryMatch(req.body, req.user)
         const items = await Model.aggregate([
@@ -279,12 +276,11 @@ exports.findRaceSummaries = async (req, res) => {
 
         res.send(items)
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 
-exports.updateRaceSummary = async (req, res) => {
+exports.updateRaceSummary = async (req, res, next) => {
     try {
         const source = getRaceIdentity(req.body.currentRace, req.body.currentDistance)
         const target = getRaceIdentity(req.body.race, req.body.distance)
@@ -304,12 +300,11 @@ exports.updateRaceSummary = async (req, res) => {
             modifiedCount: result.modifiedCount || 0
         })
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 
-exports.mergeRaceSummaries = async (req, res) => {
+exports.mergeRaceSummaries = async (req, res, next) => {
     try {
         const target = getRaceIdentity(req.body.targetRace, req.body.targetDistance)
         const sources = Array.isArray(req.body.sources) ? req.body.sources : []
@@ -336,8 +331,7 @@ exports.mergeRaceSummaries = async (req, res) => {
             modifiedCount: result.modifiedCount || 0
         })
     } catch (err) {
-        console.error(err)
-        res.status(500).send(err)
+        next(err)
     }
 }
 

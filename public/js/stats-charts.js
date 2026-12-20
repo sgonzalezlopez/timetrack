@@ -174,16 +174,30 @@ class StatCharts {
 
       if (!value || value.length === 0) return
 
-      var evol = [...value].sort((a, b) => { return new Date(a.date) - new Date(b.date) })
-      var d = evol.map(r => [new Date(r.date), r.totalTime])
+      const evol = value
+         .filter(r => Number.isFinite(r.totalTime) && r.totalTime > 0 && !Number.isNaN(Date.parse(r.date)))
+         .sort((a, b) => new Date(a.date) - new Date(b.date))
+      if (evol.length === 0) return
+
+      let bestTime = Infinity
+      const times = evol.map(r => [new Date(r.date), r.totalTime])
+      const bestTimes = evol.map(r => {
+         bestTime = Math.min(bestTime, r.totalTime)
+         return [new Date(r.date), bestTime]
+      })
 
       new Chart(document.getElementById('race-evolution'), {
          type: 'line',
          data: {
             datasets: [{
                label: 'Tiempo',
-               data: d,
+               data: times,
                borderWidth: 2
+            }, {
+               label: 'Mejor marca hasta la fecha',
+               data: bestTimes,
+               borderWidth: 2,
+               stepped: true
             }]
          },
          options: {
@@ -211,13 +225,15 @@ class StatCharts {
                   position: 'left',
                   ticks: {
                     callback: value => {
-                      let date = moment.utc(value);
-                      if(date.diff(moment('1970-02-01 23:59:59'), 'minutes') === 0) {
-                        return null;
-                      }
-                      if (value < 60000) return date.format('ss.SSS')
-                      else if (value < 1000 * 60 * 60) return date.format('mm:ss.S')
-                      else return date.format('HH:mm:ss');
+                      if (!Number.isFinite(value) || value < 0) return ''
+                      const roundedValue = Math.round(value)
+                      const totalSeconds = Math.floor(roundedValue / 1000)
+                      const seconds = String(totalSeconds % 60).padStart(2, '0')
+                      const milliseconds = String(roundedValue % 1000).padStart(3, '0')
+                      if (value < 60000) return `${seconds}.${milliseconds}`
+                      const minutes = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0')
+                      if (value < 3600000) return `${minutes}:${seconds}.${milliseconds}`
+                      return `${Math.floor(totalSeconds / 3600)}:${minutes}:${seconds}.${milliseconds}`
                     }
                   }
                 }

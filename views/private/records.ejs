@@ -65,11 +65,11 @@
 						</label>
 						<div class="col-sm-9">
 							<select id="top" name="top" class="select2 form-select shadow-none" style="width:100%; height: 36px">
-								<option value="1" selected>1</option>
+								<option value="1">1</option>
 								<option value="3">3</option>
 								<option value="5">5</option>
 								<option value="10">10</option>
-								<option value="*"><%= __('All') %></option>
+								<option value="*" selected><%= __('All') %></option>
 							</select>
 						</div>
 					</div>
@@ -97,8 +97,8 @@
 						</label>
 						<div class="col-sm-9">
 							<select id="bestForSkater" name="bestForSkater" class="select2 form-select shadow-none" style="width: 100%; height: 36px">
-								<option value="true"><%= __('BOOLEAN_true') %></option>
-								<option value="false" selected><%= __('BOOLEAN_false') %></option>
+								<option value="true" selected><%= __('BOOLEAN_true') %></option>
+								<option value="false"><%= __('BOOLEAN_false') %></option>
 							</select>
 						</div>
 					</div>
@@ -261,7 +261,7 @@
 		$('#country').select2({
 			data: await getCountries()
 		})
-		$('#country').val($('#country').attr('data-value'))
+							$('#country').val('ES')
 		$('#country').trigger('change')
 
 

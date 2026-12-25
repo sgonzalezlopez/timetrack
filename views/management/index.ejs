@@ -2,7 +2,7 @@
           <div class="row">
             <% var styles = ['bg-cyan', 'bg-success', 'bg-warning', 'bg-info', 'bg-danger'];
                 var index = 0;
-              var mgnt = apps.filter(a => a.parent && ("/" + view).startsWith(a.parent.link))
+              var mgnt = apps.filter(a => a.parent && ("/" + view).startsWith(a.parent.link) && (a.link !== '/management/tests-list' || locals.user.roles.includes('admin')))
               var hasTestsShortcut = mgnt.some(a => a.link === '/management/tests-list')
             %>
             <% mgnt.forEach(function(app) { %>
@@ -20,7 +20,7 @@
               </div>
             <% if (index >= styles.length) index = 0 %>
             <% }); %>
-            <% if (!hasTestsShortcut) { %>
+            <% if (locals.user.roles.includes('admin') && !hasTestsShortcut) { %>
               <div class="col-md-6 col-lg-2 col-xlg-3">
                   <a href="/management/tests-list">
                   <div class="card card-hover">

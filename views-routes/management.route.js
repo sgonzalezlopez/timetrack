@@ -7,6 +7,8 @@ const authorization = require(path.join(__corePath, '/middlewares/authorization'
 const router = express.Router();
 const viewRoute = 'management/';
 
+router.use('/tests-list', authorization.isAdmin);
+
 async function renderPage(req, res, next, page, data, id) {
   try {
     if (page === 'registry') {

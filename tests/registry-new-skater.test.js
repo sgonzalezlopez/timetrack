@@ -137,7 +137,7 @@ function routeHarness({ permissions = [], failure } = {}) {
         module: { exports: {} }, __corePath: 'core',
         require: name => {
             if (name === 'path') return path
-            if (name === 'express') return { Router: () => ({ get: (url, handler) => routes.set(url, handler) }) }
+            if (name === 'express') return { Router: () => ({ get: (url, handler) => routes.set(url, handler), use() {} }) }
             if (name.endsWith('authorization')) return { getPermissionsForEntity: async (entity, user) => {
                 checks.push({ entity, user }); if (failure) throw failure; return permissions
             } }

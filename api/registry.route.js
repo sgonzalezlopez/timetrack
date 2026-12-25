@@ -12,10 +12,10 @@ router.get("/import-formats", authorization.checkPermision('registry', 'C'), imp
 router.get("/import-options", authorization.checkPermision('registry', 'C'), importer.options);
 router.post("/import/preview", authorization.checkPermision('registry', 'C'), authorization.checkPermision('competition', 'R'), authorization.checkPermision('track', 'R'), importer.preview);
 router.post("/import/commit", authorization.checkPermision('registry', 'C'), authorization.checkPermision('competition', 'R'), authorization.checkPermision('track', 'R'), importer.commit);
-router.get("/races/options", authorization.checkPermision('registry', 'R'), controller.getRaceSummaryOptions);
-router.post("/races/find", authorization.checkPermision('registry', 'R'), controller.findRaceSummaries);
-router.put("/races", authorization.checkPermision('registry', 'U'), controller.updateRaceSummary);
-router.post("/races/merge", authorization.checkPermision('registry', 'U'), controller.mergeRaceSummaries);
+router.get("/races/options", authorization.isAdmin, controller.getRaceSummaryOptions);
+router.post("/races/find", authorization.isAdmin, controller.findRaceSummaries);
+router.put("/races", authorization.isAdmin, controller.updateRaceSummary);
+router.post("/races/merge", authorization.isAdmin, controller.mergeRaceSummaries);
 router.post("/stats/summary", authorization.checkPermision('registry', 'R'), controller.getStatsSummary);
 router.post("/stats/summary/find", authorization.checkPermision('registry', 'R'), controller.getStatsSummary);
 router.post("/stats/race", authorization.checkPermision('registry', 'R'), controller.getStatsRace);

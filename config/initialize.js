@@ -5,7 +5,7 @@ const applications = [
       link: '/management/tests-list',
       icon: 'fa-solid fa-flag-checkered',
       parentLink: '/management/',
-      roles: ['admin', 'coach', 'user']
+      roles: ['admin']
    },
    {
       name: 'Stats',

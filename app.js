@@ -79,6 +79,20 @@ function syncModuleLocales() {
   })
 }
 
+function hideAdminRacesFromCachedMenu(req, res, next) {
+  if (req.user?.roles?.includes('admin') || !Array.isArray(req.session?.apps)) return next()
+
+  function removeRaces(apps) {
+    return apps.filter(app => app.link !== '/management/tests-list').map(app => ({
+      ...app,
+      child: Array.isArray(app.child) ? removeRaces(app.child) : app.child
+    }))
+  }
+
+  req.session.apps = removeRaces(req.session.apps)
+  next()
+}
+
 module.exports.run = async function run(opts) {
   var options = {...default_options, ...opts}
   syncModuleLocales()
@@ -126,6 +140,7 @@ module.exports.run = async function run(opts) {
     throw new Error('registryImportSeasonStartMonth must be an integer between 1 and 12')
   }
   app.locals.registryImportSeasonStartMonth = seasonStartMonth
+  app.use(hideAdminRacesFromCachedMenu)
   app.use('/api', require('./api/routes'))
   app.use('/', require('./views-routes/routes'));
   app = core.configureRoutes(app)
